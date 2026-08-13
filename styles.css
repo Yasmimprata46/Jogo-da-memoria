@@ -1,0 +1,111 @@
+:root{
+  --bg:#f6fbf2;
+  --card-back:#2f7a5a;
+  --card-front:#ffffff;
+  --accent:#3b9a6a;
+  --text:#123;
+  --gap:12px;
+  --radius:10px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  min-height:100vh;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.container{
+  width:100%;
+  max-width:860px;
+  background:linear-gradient(#ffffffcc, #f3fff6cc);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 6px 20px rgba(12,30,20,0.08);
+}
+
+header{margin-bottom:12px}
+h1{margin:0 0 6px 0;font-size:1.4rem}
+.subtitle{margin:0;color:#345;opacity:.8;font-size:.95rem}
+.controls{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:10px;
+  gap:12px;
+}
+.stats{display:flex;gap:12px;align-items:center;font-weight:600}
+.actions button{
+  background:var(--accent);
+  color:white;
+  border:0;padding:8px 12px;border-radius:8px;
+  cursor:pointer;font-weight:600;
+}
+.actions button:hover{filter:brightness(.95)}
+
+.board{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:var(--gap);
+  margin-top:16px;
+}
+
+/* Card */
+.card{
+  perspective:1200px;
+  width:100%;
+  height:140px;
+  position:relative;
+}
+.card-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transition:transform .55s;
+  transform-style:preserve-3d;
+  border-radius:var(--radius);
+  cursor:pointer;
+}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-face{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  backface-visibility:hidden;
+  border-radius:var(--radius);
+  box-shadow:0 4px 10px rgba(10,20,10,0.06);
+  padding:10px;
+  text-align:center;
+}
+.card-back{
+  background:var(--card-back);
+  color:white;
+  font-size:2rem;
+}
+.card-front{
+  background:var(--card-front);
+  transform:rotateY(180deg);
+  flex-direction:column;
+  gap:6px;
+}
+.card-front .icon{font-size:2rem}
+.card-front .label{font-weight:700}
+.card-front .sub{font-size:0.82rem;color:#456;opacity:.9}
+
+/* matched state */
+.card.matched .card-inner{box-shadow:0 0 0 3px rgba(59,154,106,0.12)}
+
+/* footer notes */
+.notes{margin-top:14px;font-size:.9rem;color:#234;opacity:.95}
+@media (max-width:480px){
+  .card{height:120px}
+  .board{grid-template-columns:repeat(3,1fr)}
+}

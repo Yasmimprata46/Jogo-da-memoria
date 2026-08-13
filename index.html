@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jogo da Memória — Protótipo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container" aria-live="polite">
+    <header>
+      <h1>Jogo da Memória — Protótipo Educativo</h1>
+      <p class="subtitle">Associe pares. Substitua ícones e palavras por conteúdo autorizado pela comunidade.</p>
+      <div class="controls">
+        <div class="stats">
+          <span>Tempo: <strong id="time">0s</strong></span>
+          <span>Movimentos: <strong id="moves">0</strong></span>
+        </div>
+        <div class="actions">
+          <button id="restart">Reiniciar</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="game" class="board" aria-label="Tabuleiro do jogo da memória"></section>
+
+    <footer class="notes">
+      <p><strong>Atenção cultural:</strong> Este protótipo usa ícones genéricos. Antes de publicar, substitua por imagens/palavras validadas pela comunidade indígena representada.</p>
+      <p>Quer que eu substitua por palavras/imagens específicas (com permissão)? Me diga quais.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
